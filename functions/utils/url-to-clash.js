@@ -1568,7 +1568,8 @@ export function urlToClashProxy(url) {
             }
             const proxy = { name: extractName(url) || `Mieru-${server}`, type: 'mieru', server, port };
             for (const key of ['username', 'password', 'transport', 'handshake-mode', 'profile']) if (query.has(key)) proxy[key] = query.get(key);
-            for (const key of ['udp', 'multiplexing']) if (query.has(key)) proxy[key] = query.get(key) === 'true';
+            if (query.has('udp')) proxy.udp = query.get('udp') === 'true';
+            if (query.has('multiplexing')) proxy.multiplexing = query.get('multiplexing');
             if (query.has('mtu')) proxy.mtu = Number(query.get('mtu'));
             return proxy;
         } catch { return null; }
